@@ -3,3 +3,8 @@
 //
 
 #include "objeto.h"
+
+
+
+
+void objeto::atualizar(){}
