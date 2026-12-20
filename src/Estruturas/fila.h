@@ -4,45 +4,60 @@
 
 #ifndef BIG_D_FILA_H
 #define BIG_D_FILA_H
-
-
+#include<cstdlib>
+#include<iostream>
 template <typename T>
-class no {
-private:
-	T valor;
-	no* prox;
+class No {
 public:
-	T* getVal(){return &valor);
+    T valor;
+    No* prox;
 };
-
 
 template <typename T>
 class fila {
-private:
-	no<T>* inicio;
-	no<T>* fim;
-	int count;
 public:
-	fila();
-	void enfileirar(T val);
+    No<T>* inicio = nullptr;
+    No<T>* ultimo = nullptr;
 
+    void enfilerar(T val){
+        if (inicio == nullptr && ultimo == nullptr) {
+            No<T>* no = (No<T>*)malloc(sizeof(No<T>));
+            no->valor = val;
+            no->prox = nullptr;
+            ultimo = no;
+            inicio = no;
+        } else {
+            No<T>* no = (No<T>*)malloc(sizeof(No<T>));
+            no->valor = val;
+            no->prox = nullptr;
+            ultimo->prox = no;
+        }
+    }
+    void desenfileirar() {
+        if (inicio->prox != nullptr) {
+            No<T>* aux  = inicio;
+            inicio = inicio->prox;
+            free(aux);
+        } else {
+            free(inicio);
+            inicio = nullptr;
+
+        }
+    }
+    void imprimir() {
+        for (No<T>* aux = inicio; aux != nullptr; aux = aux->prox) {
+            std::cout << aux->valor << std::endl;
+        }
+    }
+    ~fila() {
+        No<T>* aux;
+        while (inicio != nullptr) {
+            aux = inicio;
+            inicio  = inicio->prox;
+            free(aux);
+        }
+    }
 };
-
-template <typename T>
-fila::fila() {
-	this->inicio = NULL;
-	this->fim = NULL;
-	return;
-}
-
-void fila::enfileirar(T val) {
-	if (this->inicio == NULL) {
-
-	}
-}
-
-
-
 
 
 #endif //BIG_D_FILA_H
