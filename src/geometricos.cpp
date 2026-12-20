@@ -1,5 +1,5 @@
-#include"geometricos.h"
-#include"colisor.h"
+#include "../BigD/geometricos.h"
+#include "colisor.h"
 
 retangulo::retangulo(ponto p1, ponto p2) {
 	set_tipo(GEO_RETANGULO);
