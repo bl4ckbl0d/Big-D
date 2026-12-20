@@ -66,3 +66,27 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+*.tlog
+*.ipch
+*.db-wal
+*.db
+*.vsidx
+*.opendb
+/BigD/.vs/BigD/v17/DocumentLayout.json
+/BigD/.vs/BigD/v17/DocumentLayout.backup.json
+/BigD/.vs/BigD/v17/Browse.VC.db-shm
+/BigD/.vs/BigD/v17/.suo
+*.db-shm
+/BigD/BigD/x64/Debug/BigD.exe.recipe
+/BigD/BigD/x64/Debug/BigD.vcxproj.FileListAbsolute.txt
+/.vs/Big-D/v17/.wsuo
+/.vs/Big-D/v17/DocumentLayout.json
+/.vs/Big-D/v17/DocumentLayout.backup.json
+/.vs/slnx.sqlite
+/BigD/BigD/x64/Debug/vc143.idb
+/BigD/BigD.sln
+/BigD/BigD.vcxproj
+/BigD/BigD.vcxproj.filters
+/BigD/BigD.vcxproj.user
+/.vs/ProjectSettings.json
+/.vs/VSWorkspaceState.json

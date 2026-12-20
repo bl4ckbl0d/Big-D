@@ -7,6 +7,9 @@
 
 
 class objeto {
+
+
+	void atualizar();
 };
 
 

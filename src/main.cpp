@@ -22,9 +22,16 @@ int main(int argc, char* argv[]) {
                 running = false;
             }
         }
+
+
+
+
+
+
+
         SDL_Delay(16);
     }
-
+    
     SDL_DestroyWindow(window);
     SDL_Quit();
     return 0;
