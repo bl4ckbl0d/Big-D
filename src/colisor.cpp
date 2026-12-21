@@ -1,5 +1,5 @@
-#include"colisor.h"
-#include"geometricos.h"
+#include "../BigD/colisor.h"
+#include "../BigD/geometricos.h"
 #include<iostream>
 
 
