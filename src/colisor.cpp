@@ -6,20 +6,19 @@
 bool colisor::verificar_colisao(geometrico* g1, geometrico* g2) {
 #define CHAVE(a, b) ((uint16_t)(((a) << 8) | (b)))
 uint16_t chave = CHAVE(g1->get_tipo(), g2->get_tipo());
-	switch (chave)
-	{
-	case CHAVE(GEO_PONTO,GEO_RETANGULO):
-	case CHAVE(GEO_RETANGULO,GEO_PONTO):
-	{
-		return colisao_ponto_retangulo(g1, g2);
-		break;
-	}
+switch (chave)
+{
+case CHAVE(GEO_PONTO, GEO_RETANGULO):
+case CHAVE(GEO_RETANGULO, GEO_PONTO):
+{
+	return colisao_ponto_retangulo(g1, g2);
+	break;
+}
 
-	default:
-		std::cout << "\n tratamento de colisao inexistente tipos[" << g1->get_tipo() << "," << g2->get_tipo() << "]" << "\n";
-		break;
-	}
-
+default:
+	std::cout << "\n tratamento de colisao inexistente tipos[" << g1->get_tipo() << "," << g2->get_tipo() << "]" << "\n";
+	break;
+}
 
 }
 
