@@ -26,10 +26,16 @@ void botao::tratar_colisao(objeto* obj) {
 
 
 void botao::tratar_evento(SDL_Event* evt) {
-    if (evt->type == SDL_EVENT_MOUSE_BUTTON_DOWN && evt->button.button == SDL_BUTTON_LEFT&&colidindo) {
-        if (on_click != NULL)
-        {
-            on_click(params);
+    if (evt->common.type != SDL_EVENT_FIRST)
+    {
+        if (evt->type == SDL_EVENT_MOUSE_BUTTON_DOWN && evt->button.button == SDL_BUTTON_LEFT&&colidindo) {
+            if (on_click != NULL)
+            {
+                on_click(params);
+            }
+        }
+        else {
+            colidindo = false;
         }
     }
 }
@@ -41,9 +47,10 @@ void criar_vitor(void* params) {
     if (params != NULL)
     {
         lista<objeto*>* list = (lista<objeto*>*)params;
-        botao * vitor= new botao(ponto(50, 50), 0, OBJETO_BTN, NULL, NULL);
-        vitor->set_hitbox(new retangulo(ponto(50,50),10,10));
-        vitor->set_texture(renderizador::criar_textura("imagens/vitor.pgn"));
+        botao * vitor= new botao(ponto(0, 0), 0, OBJETO_BTN, criar_vitor, params);
+        vitor->set_hitbox(new retangulo(ponto(50,50),100,100));
+        vitor->mover_para(ponto(100, 100));
+        vitor->set_texture(renderizador::criar_textura("imagens/vitor.png"));
         list->adicionar(vitor);
     }
 }

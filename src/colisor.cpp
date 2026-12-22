@@ -4,6 +4,12 @@
 #include"objeto.h"
 
 bool colisor::verificar_colisao(geometrico* g1, geometrico* g2) {
+
+	if (!g1 || !g2) {
+		std::cout << "\nFalha em verificar colisao, ptrs nulos!: g1: " << g1 << " g2" << g2 << "\n";
+		return false;
+}
+
 #define CHAVE(a, b) ((uint16_t)(((a) << 8) | (b)))
 uint16_t chave = CHAVE(g1->get_tipo(), g2->get_tipo());
 switch (chave)
@@ -19,6 +25,7 @@ case CHAVE(GEO_RETANGULO,GEO_RETANGULO):
 
 default:
 	std::cout << "\n tratamento de colisao inexistente tipos[" << g1->get_tipo() << "," << g2->get_tipo() << "]" << "\n";
+	return false;
 	break;
 }
 
@@ -45,9 +52,9 @@ void colisor::verificar_multiplas_colisoes(lista<objeto*> & objs,lista<objetos_c
 	
 }
 
-void objetos_colidindo::chamar_tratamento() {
- obj1->tratar_colisao(obj2); obj2->tratar_colisao(obj1); 
-}
+	void objetos_colidindo::chamar_tratamento() {
+	 obj1->tratar_colisao(obj2); obj2->tratar_colisao(obj1); 
+	}
 
 
 

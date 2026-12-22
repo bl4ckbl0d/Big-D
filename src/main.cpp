@@ -21,11 +21,13 @@ int main(int argc, char* argv[]) {
     lista<objeto*> lst=lista<objeto*>();
     cursor* cu= new cursor(ponto(0, 0), 0, OBJ_CURSOR);
     cu->set_hitbox(new retangulo(ponto(0, 0), 5, 5));
+    cu->mover_para(ponto(200, 200));
     lst.adicionar(cu);
 
-    botao * btn= new botao(ponto(50, 50), 0, OBJETO_BTN, criar_vitor, &lst);
+
+    botao * btn= new botao(ponto(50, 50), 0, OBJETO_BTN, criar_vitor,(void*) & lst);
     btn->set_hitbox(new retangulo(ponto(50, 50), 100, 100));
-    lst.adicionar(btn);
+   lst.adicionar(btn);
     lista<objetos_colidindo> lista_coli=lista<objetos_colidindo>();
    
     bool rodando = true;
@@ -36,26 +38,33 @@ int main(int argc, char* argv[]) {
                 (evento.type == SDL_EVENT_KEY_DOWN && evento.key.key == SDLK_ESCAPE)) {
                 rodando = false;
             }
+
+            for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
+                (**it)->tratar_evento(&evento);
+            }
+
         }
+
+
 
         // --- draw aqui ---
         SDL_SetRenderDrawColor(renderizador::get_render(), 30, 30, 30, 255);
         SDL_RenderClear(renderizador::get_render());
        
-        colisor::verificar_multiplas_colisoes(lst,lista_coli);
+    
+        //tenho q destruir a lista de colisao acho
+      
+  
+        for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
+            (**it)->atualizar();
+        }
+
+
+        colisor::verificar_multiplas_colisoes(lst, lista_coli);
         for (lista<objetos_colidindo>::iterator it = lista_coli.begin(); it != lista_coli.end(); ++it) {
             it->chamar_tratamento();
         }
         lista_coli.limpar();
-        //tenho q destruir a lista de colisao acho
-        for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
-            (**it)->tratar_evento(&evento);
-        }
-
-
-        for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
-            (**it)->atualizar();
-        }
 
         renderizador::renderizar(lst);
        

@@ -37,7 +37,7 @@ SDL_Texture* renderizador::criar_textura(const char* nome_arquivo) {
 	return texture;
 }
 
-void renderizador::renderizar(lista<objeto*> objs) {
+void renderizador::renderizar(lista<objeto*> & objs) {
 	for (lista<objeto*>::iterator it = objs.begin(); it != objs.end(); ++it) {
 		render_obj(**it);
 	}

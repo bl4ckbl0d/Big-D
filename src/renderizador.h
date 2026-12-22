@@ -22,7 +22,7 @@ public:
 	static SDL_Renderer* get_render() { return render; }
 	//cria textura com caminho de arquivo
 	static SDL_Texture* criar_textura(const char* nome_arquivo);
-	static void renderizar(lista<objeto*> objs);
+	static void renderizar(lista<objeto*>& objs);
 	static void render_obj(objeto* obj);
 		//seta renderização opicional de hitboxes dos objetos
 static inline	void set_render_hitbox(bool set) { render_hitbox = set; }

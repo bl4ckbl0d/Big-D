@@ -13,12 +13,13 @@ void cursor::atualizar() {
 }
 
 void cursor::tratar_colisao(objeto* obj) {
-
+	return;
 }
 
 void cursor::tratar_evento(SDL_Event * evt) {
 
+	
 	float x, y;
 	SDL_GetMouseState(&x, &y);
-	this->mover_para(ponto(x, y));
+	this->mover_para(ponto((int32_t)x, (int32_t)y));
 }

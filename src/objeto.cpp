@@ -21,9 +21,9 @@ objeto::~objeto() {
 
 
 
-void objeto::atualizar(){
-
-}
+//void objeto::atualizar(){
+//
+//}
 
 void objeto::mover_para(ponto p) {
     posicao = p;
