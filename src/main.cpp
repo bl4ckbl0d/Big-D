@@ -2,6 +2,9 @@
 #include <iostream>
 #include "Estruturas/fila.h"
 #include"renderizador.h"
+#include"objetos/botao.h"
+#include"objetos/cursor.h"
+#include"colisor.h"
 using namespace std;
 
 int main(int argc, char* argv[]) {
@@ -12,10 +15,19 @@ int main(int argc, char* argv[]) {
 
     SDL_Window* janela = SDL_CreateWindow("Jogo", 800, 600, 0);
     
-    renderizador rend(janela, NULL);
+    renderizador::renderizador_init(janela, NULL);
+    renderizador::set_render_hitbox(true);
 
-    
+    lista<objeto*> lst=lista<objeto*>();
+    cursor* cu= new cursor(ponto(0, 0), 0, OBJ_CURSOR);
+    cu->set_hitbox(new retangulo(ponto(0, 0), 5, 5));
+    lst.adicionar(cu);
 
+    botao * btn= new botao(ponto(50, 50), 0, OBJETO_BTN, criar_vitor, &lst);
+    btn->set_hitbox(new retangulo(ponto(50, 50), 100, 100));
+    lst.adicionar(btn);
+    lista<objetos_colidindo> lista_coli=lista<objetos_colidindo>();
+   
     bool rodando = true;
     while (rodando) {
         SDL_Event evento;
@@ -27,16 +39,30 @@ int main(int argc, char* argv[]) {
         }
 
         // --- draw aqui ---
-        SDL_SetRenderDrawColor(rend.get_render(), 30, 30, 30, 255);
-        SDL_RenderClear(rend.get_render());
+        SDL_SetRenderDrawColor(renderizador::get_render(), 30, 30, 30, 255);
+        SDL_RenderClear(renderizador::get_render());
+       
+        colisor::verificar_multiplas_colisoes(lst,lista_coli);
+        for (lista<objetos_colidindo>::iterator it = lista_coli.begin(); it != lista_coli.end(); ++it) {
+            it->chamar_tratamento();
+        }
+        lista_coli.limpar();
+        //tenho q destruir a lista de colisao acho
+        for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
+            (**it)->tratar_evento(&evento);
+        }
 
-        // ex: SDL_RenderTexture(renderer, textura, &src, &dest);
-        // ex: desenhar_bbox(renderer, x, y, w, h);
 
-        SDL_RenderPresent(rend.get_render());
+        for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
+            (**it)->atualizar();
+        }
+
+        renderizador::renderizar(lst);
+       
+        SDL_RenderPresent(renderizador::get_render());
     }
 
-    SDL_DestroyRenderer(rend.get_render());
+    SDL_DestroyRenderer(renderizador::get_render());
     SDL_DestroyWindow(janela);
     SDL_Quit();
     return 0;

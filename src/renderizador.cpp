@@ -4,8 +4,11 @@
 
 #include "renderizador.h"
 
+SDL_Renderer* renderizador::render = nullptr;
+bool renderizador::render_hitbox = true;
 
-renderizador::renderizador(SDL_Window* janela, const char* APIgrafica) {
+
+void renderizador::renderizador_init(SDL_Window* janela, const char* APIgrafica) {
 	render = SDL_CreateRenderer(janela, APIgrafica);
 	render_hitbox = false;
 }
@@ -13,24 +16,54 @@ renderizador::renderizador(SDL_Window* janela, const char* APIgrafica) {
 
 
 SDL_Texture* renderizador::criar_textura(const char* nome_arquivo) {
-	SDL_Surface* surface = SDL_LoadPNG(nome_arquivo);
-	SDL_Texture* texture = SDL_CreateTextureFromSurface(render,surface);
-	SDL_DestroySurface(surface);
+	SDL_Texture* texture = NULL;
+	if (render != NULL)
+	{
+		SDL_Surface* surface = SDL_LoadPNG(nome_arquivo);
+		if (surface == NULL) {
+			std::cout << "\nFalha em criar surface de: " << nome_arquivo;
+			std::cout << "\nErro: " << SDL_GetError();
+		}
+		texture = SDL_CreateTextureFromSurface(render, surface);
+		if (texture == NULL) {
+			std::cout << "\nFalha em criar textura de:" << nome_arquivo;
+			std::cout << "\nErro:" << SDL_GetError();
+		}
+		SDL_DestroySurface(surface);
+	}
+	else {
+		std::cout << "\nFalha em criar textura, renderizador nao iniciado";
+	}
 	return texture;
 }
 
-void renderizador::renderizar(lista<objeto> objs) {
-	for (lista<objeto>::iterator it = objs.begin(); it != objs.end(); ++it) {
-		render_obj(*it);
+void renderizador::renderizar(lista<objeto*> objs) {
+	for (lista<objeto*>::iterator it = objs.begin(); it != objs.end(); ++it) {
+		render_obj(**it);
 	}
 
 }
 
 void renderizador::render_obj(objeto* obj) {
-	SDL_FRect src = { 0, 0, 64, 64 };       // região da textura (ou NULL p/ toda)
-	SDL_FRect dest = { obj->get_ponto().get_x(), obj->get_ponto().get_y(), 64, 64};       // posição na tela
+	if (obj->get_texture() != NULL&&obj->get_text_bool())
+	{
+		SDL_FRect src = { 0, 0, obj->get_texture()->h, obj->get_texture()->w };       // região da textura (ou NULL p/ toda)
+		SDL_FRect dest = { obj->get_ponto().get_x(), obj->get_ponto().get_y(), obj->get_texture()->h ,obj->get_texture()->w };       // posição na tela
 
-	SDL_RenderTexture(render, obj->get_texture(), &src, &dest);
+		if (!SDL_RenderTexture(render, obj->get_texture(), &src, &dest)) {
+			std::cout << "\n Falha em renderizar textura do objeto: " << obj->get_identificador();
+			std::cout << "\n ERRO: " << SDL_GetError();
+			std::cout << "\n Removendo textura..";
+			obj->remover_textura();
+		}
+	}
+	else {
+		if (obj->get_text_bool()) {
+			std::cout << "\nFalha em renderizar textura do objeto: " << obj->get_identificador();
+			std::cout << "\nTextura era NULL... Destruindo textura";
+			obj->remover_textura();
+		}
+	}
 	if (render_hitbox) {
 		geometrico* hitbox = obj->get_hitbox();
 

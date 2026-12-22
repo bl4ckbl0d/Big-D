@@ -5,4 +5,3 @@
 #include "vetor.h"
 #include <utility>
 
-vetor::vetor()

@@ -10,22 +10,22 @@
 
 class renderizador {
 private:
-SDL_Renderer* render;
-bool render_hitbox;
+static SDL_Renderer* render;
+static bool render_hitbox;
 
-void render_retangulo(retangulo* ret);
-void render_ponto(ponto* p);
+static void render_retangulo(retangulo* ret);
+static void render_ponto(ponto* p);
 
 public:
 	//inicializa objeto, APIgrafica-> nome da API utilizada, directx.. vulkan.. etc
-	renderizador(SDL_Window* janela, const char* APIgrafica);
-	SDL_Renderer* get_render() { return render; }
+	static void renderizador_init(SDL_Window* janela, const char* APIgrafica);
+	static SDL_Renderer* get_render() { return render; }
 	//cria textura com caminho de arquivo
-	SDL_Texture* criar_textura(const char* nome_arquivo);
-	void renderizar(lista<objeto> objs);
-	void render_obj(objeto* obj);
+	static SDL_Texture* criar_textura(const char* nome_arquivo);
+	static void renderizar(lista<objeto*> objs);
+	static void render_obj(objeto* obj);
 		//seta renderização opicional de hitboxes dos objetos
-inline	void set_render_hitbox(bool set) { render_hitbox = set; }
+static inline	void set_render_hitbox(bool set) { render_hitbox = set; }
 };
 
 

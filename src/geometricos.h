@@ -19,6 +19,7 @@ enum geo_tipos: uint8_t{GEO_RETANGULO,GEO_PONTO};
 
 /*Tipo base:
 */
+class ponto;
 class geometrico {
 private:
 	geo_tipos tipo;
@@ -28,7 +29,7 @@ public:
 
 	virtual bool colisao(geometrico *forma) = 0;
 	virtual void translocar(int32_t x,int32_t y) = 0;
-	virtual void mover_para(ponto * p) = 0;
+	virtual void mover_para(ponto  p) = 0;
 };
 
 
@@ -42,7 +43,7 @@ public:
 
 	bool colisao(geometrico* forma);
 	void translocar(int32_t x, int32_t y);
-	void mover_para(ponto *p);
+	void mover_para(ponto p);
 	
 };
 
@@ -57,12 +58,12 @@ public:
 	retangulo(ponto centro, int32_t lado_horizontal, int32_t lado_vertical);
 	inline ponto get_p2() { return ponto(x2, y2); }
 	inline ponto get_p1() { return ponto(x1, y1); }
-	inline int32_t get_altura() { return x2 - x1; }
-	inline int32_t get_largura() { return y2 - y1; }
+	inline int32_t get_altura() { return y2 - y1; }
+	inline int32_t get_largura() { return x2 - x1; }
 
 	bool colisao(geometrico* forma);
 	void translocar(int32_t x, int32_t y);
-	void mover_para(ponto * p);
+	void mover_para(ponto  p);
 
 };
 

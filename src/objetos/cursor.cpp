@@ -1,0 +1,24 @@
+
+
+
+#include"cursor.h"
+
+cursor::cursor(ponto pos, uint32_t profundidade, obj_tipo tipo) : objeto(pos, profundidade, tipo)
+{
+}
+
+
+void cursor::atualizar() {
+
+}
+
+void cursor::tratar_colisao(objeto* obj) {
+
+}
+
+void cursor::tratar_evento(SDL_Event * evt) {
+
+	float x, y;
+	SDL_GetMouseState(&x, &y);
+	this->mover_para(ponto(x, y));
+}

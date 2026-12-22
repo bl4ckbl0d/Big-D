@@ -7,15 +7,22 @@
 
 
 template <typename T>
+class lista;
+
+template <typename T>
+class iterator;
+
+template <typename T>
 class node {
 private:
 	T val;
-	node* prox;
-	node* prev;
+	node<T>* prox;
+	node<T>* prev;
 public:
-	node(T* val_) { val = *val; prox = NULL;prev=NULL}
+	node(T val_) { val = val_; prox = NULL; prev = NULL; }
 	T* get_val() { return *val; }
-	friend class lista;
+	friend class lista<T>;
+	friend class iterator<T>;
 };
 
 
@@ -28,10 +35,12 @@ class lista {
 	int32_t tamanho;
 public:
 	lista();
-	void adicionar(T* val);
+	//adicionar objeto a lista por copia
+	void adicionar(T val);
 	void remover(node<T>* alvo);
 	int32_t get_tamanho() { return tamanho;}
 	bool lista_vazia() { return inicio == NULL; }
+	void limpar();
 	~lista();
 	class iterator {
 		node<T>* atual;
@@ -40,18 +49,16 @@ public:
 		iterator(node<T>* ptr) : atual(ptr) {}
 
 		// Acessa o valor do nó
-		T*& operator*() {
-			return &atual->val;
-		}
+		T* operator*() { return &atual->val; }  // Ponteiro
 
 		// Acessa membros do valor
 		T* operator->() {
-			return atual->val;
+			return &atual->val;
 		}
 
 		// Avança para o próximo nó
 		iterator& operator++() {
-			atual = atual->next;
+			atual = atual->prox;
 			return *this;
 		}
 
@@ -63,6 +70,8 @@ public:
 		bool operator==(const iterator& outro) const {
 			return atual == outro.atual;
 		}
+
+		static iterator get_prox(iterator it) { return iterator(it.atual->prox); }
 	};
 
 	iterator begin() {
@@ -77,7 +86,13 @@ public:
 
 
 
-
+template <typename T>
+void lista<T>::limpar() {
+	while (inicio != NULL) {
+		remover(inicio);
+	}
+	tamanho = 0;
+}
 
 
 /************************************************/
@@ -90,11 +105,15 @@ lista<T>::lista() {
 /************************************************/
 
 template <typename T>
-void lista<T>::adicionar(T* val){
+void lista<T>::adicionar(T val){
 	node<T>* toadd = new node<T>(val);
+
 	if (toadd != NULL) {
 		toadd->prox = this->inicio;
-		this->inicio->prev = toadd;
+		if (this->inicio)
+		{
+			this->inicio->prev = toadd;
+		}
 		this->inicio = toadd;
 		tamanho++;
 	}
