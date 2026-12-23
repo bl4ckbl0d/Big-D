@@ -38,6 +38,19 @@ SDL_Texture* renderizador::criar_textura(const char* nome_arquivo) {
 }
 
 void renderizador::renderizar(lista<objeto*> & objs) {
+	bool trocou = true;
+	while (trocou) {
+		trocou = false;
+		for (lista<objeto*>::iterator it = objs.begin(); it != objs.end(); ++it) {
+			lista<objeto*>::iterator prox = it.get_prox(it);
+			if (prox != objs.end() && (**it)->get_profundidade() > (**prox)->get_profundidade()) {
+				objeto* aux = **it;
+				**it = **prox;
+				**prox = aux;
+				trocou = true;
+			}
+		}
+	}
 	for (lista<objeto*>::iterator it = objs.begin(); it != objs.end(); ++it) {
 		render_obj(**it);
 	}
@@ -47,8 +60,8 @@ void renderizador::renderizar(lista<objeto*> & objs) {
 void renderizador::render_obj(objeto* obj) {
 	if (obj->get_texture() != NULL&&obj->get_text_bool())
 	{
-		SDL_FRect src = { 0, 0, obj->get_texture()->w, obj->get_texture()->h };       // região da textura (ou NULL p/ toda)
-		SDL_FRect dest = { obj->get_ponto().get_x(), obj->get_ponto().get_y(), obj->get_texture()->w ,obj->get_texture()->h };       // posição na tela
+		SDL_FRect src = { 0.0f, 0.0f, static_cast<float>(obj->get_texture()->w), static_cast<float>(obj->get_texture()->h) };       // regiï¿½o da textura (ou NULL p/ toda)
+		SDL_FRect dest = { static_cast<float>(obj->get_ponto().get_x()), static_cast<float>(obj->get_ponto().get_y()), static_cast<float>(obj->get_texture()->w), static_cast<float>(obj->get_texture()->h) };       // posiï¿½ï¿½o na tela
 
 		if (!SDL_RenderTexture(render, obj->get_texture(), &src, &dest)) {
 			std::cout << "\n Falha em renderizar textura do objeto: " << obj->get_identificador();
@@ -89,7 +102,7 @@ void renderizador::render_retangulo(retangulo* ret) {
 	ponto p = ret->get_p1();
 	int32_t altura = ret->get_altura();
 	int32_t largura = ret->get_largura();
-	SDL_FRect box = { (float)p.get_x(), (float)p.get_y(),largura,altura};
+	SDL_FRect box = { (float)p.get_x(), (float)p.get_y(), static_cast<float>(largura), static_cast<float>(altura) };
 
 	SDL_SetRenderDrawColor(render, 255, 0, 0, 128);  
 	SDL_RenderRect(render, &box);  
