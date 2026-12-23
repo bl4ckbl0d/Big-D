@@ -1,9 +1,9 @@
 #pragma once
 #ifndef CURSOR_H
 #define CURSOR_H
-#include"objeto.h"
-#include"Estruturas/lista.h"
-#include"renderizador.h"
+#include"../objeto.h"
+#include"../Estruturas/lista.h"
+#include"../renderizador.h"
 
 class cursor :public objeto {
 	

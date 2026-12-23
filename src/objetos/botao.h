@@ -2,13 +2,13 @@
 
 #ifndef BOTAO_H
 #define BOTAO_H
-#include"objeto.h"
-#include"Estruturas/lista.h"
-#include"renderizador.h"
+#include"../objeto.h"
+#include"../Estruturas/lista.h"
+#include"../renderizador.h"
 typedef void(*fptr_on_click)(void *params);
 
 /*CALSSE BOTAO
-* objeto que ao ser colidido e clicado chama a função onclick, passando *params
+* objeto que ao ser colidido e clicado chama a funï¿½ï¿½o onclick, passando *params
 * o ponteiro de parametro deve estar acessivel e nao deve ser deletado enquanto o botao
 * estiver vivo
 */

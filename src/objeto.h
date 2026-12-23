@@ -11,7 +11,7 @@
 #include<string>
 #include<iostream>
 #include "textura.h"
-/*Resumo: Classe base objeto, contem a base de todo objeto do jogo e define funções essenciais a todos
+/*Resumo: Classe base objeto, contem a base de todo objeto do jogo e define funï¿½ï¿½es essenciais a todos
 * 
 * 
 * 
@@ -31,6 +31,7 @@ class objeto {
 	textura text;
 	bool tem_textura;
 public:
+	int32_t get_profundidade(){return profundidade;}
 	void set_texture(SDL_Texture* tex) { text.set_texture(tex); tem_textura = true; }
 	void set_hitbox(geometrico* hitbox) { this->hitbox = hitbox; }
 	SDL_Texture* get_texture() { return text.get_texture(); }
