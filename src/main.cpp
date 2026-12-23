@@ -20,7 +20,7 @@ int main(int argc, char* argv[]) {
 
     lista<objeto*> lst=lista<objeto*>();
     cursor* cu= new cursor(ponto(0, 0), 0, OBJ_CURSOR);
-    cu->set_hitbox(new retangulo(ponto(0, 0), 5, 5));
+    cu->set_hitbox(new retangulo(ponto(0, 0), 10, 30));
     cu->mover_para(ponto(200, 200));
     lst.adicionar(cu);
 
