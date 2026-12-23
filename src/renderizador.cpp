@@ -47,8 +47,8 @@ void renderizador::renderizar(lista<objeto*> & objs) {
 void renderizador::render_obj(objeto* obj) {
 	if (obj->get_texture() != NULL&&obj->get_text_bool())
 	{
-		SDL_FRect src = { 0, 0, obj->get_texture()->h, obj->get_texture()->w };       // região da textura (ou NULL p/ toda)
-		SDL_FRect dest = { obj->get_ponto().get_x(), obj->get_ponto().get_y(), obj->get_texture()->h ,obj->get_texture()->w };       // posição na tela
+		SDL_FRect src = { 0, 0, obj->get_texture()->w, obj->get_texture()->h };       // região da textura (ou NULL p/ toda)
+		SDL_FRect dest = { obj->get_ponto().get_x(), obj->get_ponto().get_y(), obj->get_texture()->w ,obj->get_texture()->h };       // posição na tela
 
 		if (!SDL_RenderTexture(render, obj->get_texture(), &src, &dest)) {
 			std::cout << "\n Falha em renderizar textura do objeto: " << obj->get_identificador();
