@@ -65,12 +65,12 @@ int main(int argc, char* argv[]) {
             it->chamar_tratamento();
         }
         lista_coli.limpar();
-
+        btn->mover_para(ponto(rand() % 800, rand() % 600));
         renderizador::renderizar(lst);
        
         SDL_RenderPresent(renderizador::get_render());
     }
-
+    std::cout << "\nTamanho da lista: " << lst.get_tamanho();
     SDL_DestroyRenderer(renderizador::get_render());
     SDL_DestroyWindow(janela);
     SDL_Quit();

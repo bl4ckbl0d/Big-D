@@ -7,8 +7,8 @@
 
 objeto::objeto(ponto  pos, uint32_t profundidade,obj_tipo tipo) : posicao(pos), profundidade(profundidade)
 {
-    textura = NULL;
-    escala = 1;
+    text = textura();
+    text.set_escala(1);
     hitbox = NULL;
     this->tipo = tipo;
     tem_textura = false;
@@ -16,7 +16,7 @@ objeto::objeto(ponto  pos, uint32_t profundidade,obj_tipo tipo) : posicao(pos), 
 
 objeto::~objeto() {
     delete hitbox;
-    SDL_DestroyTexture(textura);
+    text.liberar_textura();
 }
 
 
@@ -40,9 +40,6 @@ void objeto::translocar(int32_t x, int32_t y) {
 }
 
 void objeto::remover_textura() {
-    if (textura!=NULL) {
-        SDL_DestroyTexture(textura);
-        textura = NULL;
-    }
+    text.liberar_textura();
     tem_textura = false;
 }

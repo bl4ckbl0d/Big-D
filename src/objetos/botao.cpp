@@ -50,7 +50,7 @@ void criar_vitor(void* params) {
         botao * vitor= new botao(ponto(0, 0), 0, OBJETO_BTN, criar_vitor, params);
         vitor->set_hitbox(new retangulo(ponto(50,50),100,100));
         vitor->mover_para(ponto(100, 100));
-        vitor->set_texture(renderizador::criar_textura("imagens/vitor.png"));
+       // vitor->set_texture(renderizador::criar_textura("imagens/vitor.png"));
         list->adicionar(vitor);
     }
 }
