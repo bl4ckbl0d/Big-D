@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    SDL_Window* janela = SDL_CreateWindow("Jogo", 1920, 1080, 0);
+    SDL_Window* janela = SDL_CreateWindow("Jogo", 1220, 780, SDL_WINDOW_RESIZABLE);
     
     renderizador::renderizador_init(janela, NULL);
     renderizador::set_render_hitbox(true);
@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
     lista<objeto*> lst=lista<objeto*>();
     cursor* cu= new cursor(ponto(0, 0), 0, OBJ_CURSOR);
     cu->set_hitbox(new retangulo(ponto(0, 0), 10, 10));
-    cu->mover_para(ponto(200, 200));
+    cu->mover_para(ponto(0, 0));
     lst.adicionar(cu);
 
 
@@ -31,7 +31,9 @@ int main(int argc, char* argv[]) {
     lista<objetos_colidindo> lista_coli=lista<objetos_colidindo>();
    
     bool rodando = true;
+    int janela_w, janela_h;
     while (rodando) {
+        SDL_GetWindowSize(janela, &janela_w, &janela_h);
         SDL_Event evento;
         while (SDL_PollEvent(&evento)) {
             if (evento.type == SDL_EVENT_QUIT ||
@@ -65,7 +67,7 @@ int main(int argc, char* argv[]) {
             it->chamar_tratamento();
         }
         lista_coli.limpar();
-        btn->mover_para(ponto(rand() % 800, rand() % 600));
+        btn->mover_para(ponto(rand() % janela_w, rand() % janela_h));
         renderizador::renderizar(lst);
        
         SDL_RenderPresent(renderizador::get_render());
