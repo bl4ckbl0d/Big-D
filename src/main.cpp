@@ -8,19 +8,19 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
+    if (!SDL_Init(SDL_INIT_VIDEO| SDL_INIT_AUDIO)) {
         SDL_Log("Falha ao inicializar SDL: %s", SDL_GetError());
         return 1;
     }
 
-    SDL_Window* janela = SDL_CreateWindow("Jogo", 800, 600, 0);
+    SDL_Window* janela = SDL_CreateWindow("Jogo", 1920, 1080, 0);
     
     renderizador::renderizador_init(janela, NULL);
     renderizador::set_render_hitbox(true);
 
     lista<objeto*> lst=lista<objeto*>();
     cursor* cu= new cursor(ponto(0, 0), 0, OBJ_CURSOR);
-    cu->set_hitbox(new retangulo(ponto(0, 0), 10, 30));
+    cu->set_hitbox(new retangulo(ponto(0, 0), 10, 10));
     cu->mover_para(ponto(200, 200));
     lst.adicionar(cu);
 

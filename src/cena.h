@@ -24,9 +24,11 @@ public:
 	void remover_objeto(node<objeto*>* alvo);
 	void set_background(objeto* background);//so pode haver um, caso *background!=NULL, sera deletado
 	cena() :estado(NULL), objetos_estaticos(), objetos_dinamicos(), background(NULL), objetos_coli() {}
+	~cena() { objetos_estaticos.limpar(); objetos_dinamicos.limpar(); objetos_coli.limpar(); delete background; }
 	void atualizar_objs();//chama atualizar de todos os objetos
 	void tratar_eventos(SDL_Event* evt);//chama tratar evento de todos objetos
 	void verificar_colisao();//verifica colisao da lista de objetos colidives
+	virtual void criar_cena() = 0;
 };
 
 
