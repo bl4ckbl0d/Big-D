@@ -88,6 +88,6 @@ bool colisor::colisao_retangulo_retangulo(geometrico* g1, geometrico* g2) {
 	ponto a1 = r1->get_p1(), a2 = r1->get_p2();
 	ponto b1 = r2->get_p1(), b2 = r2->get_p2();
 
-	//sem colisão se um estiver inteiramente à esquerda, direita, acima ou abaixo
+	//sem colisï¿½o se um estiver inteiramente ï¿½ esquerda, direita, acima ou abaixo
 	return !(a2.get_x() <= b1.get_x() || a1.get_x() >= b2.get_x() || a2.get_y() <= b1.get_y() || a1.get_y() >= b2.get_y());
 }

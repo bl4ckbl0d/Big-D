@@ -36,13 +36,22 @@ int main(int argc, char* argv[]) {
         SDL_GetWindowSize(janela, &janela_w, &janela_h);
         SDL_Event evento;
         while (SDL_PollEvent(&evento)) {
+
             if (evento.type == SDL_EVENT_QUIT ||
                 (evento.type == SDL_EVENT_KEY_DOWN && evento.key.key == SDLK_ESCAPE)) {
                 rodando = false;
             }
 
             for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
-                (**it)->tratar_evento(&evento);
+                    (**it)->tratar_evento(&evento);
+            }
+            if (evento.type == SDL_EVENT_MOUSE_BUTTON_DOWN && evento.button.button == SDL_BUTTON_LEFT) {
+                colisor::verificar_multiplas_colisoes(lst, lista_coli);
+                for (lista<objetos_colidindo>::iterator it = lista_coli.begin(); it != lista_coli.end(); ++it) {
+                    it->chamar_tratamento();
+                }
+                lista_coli.limpar();
+
             }
 
         }
@@ -50,7 +59,7 @@ int main(int argc, char* argv[]) {
 
 
         // --- draw aqui ---
-        SDL_SetRenderDrawColor(renderizador::get_render(), 30, 30, 30, 255);
+        SDL_SetRenderDrawColor(renderizador::get_render(), 50, 50, 50, 255);
         SDL_RenderClear(renderizador::get_render());
        
     
@@ -60,14 +69,7 @@ int main(int argc, char* argv[]) {
         for (lista<objeto*>::iterator it = lst.begin(); it != lst.end(); ++it) {
             (**it)->atualizar();
         }
-
-
-        colisor::verificar_multiplas_colisoes(lst, lista_coli);
-        for (lista<objetos_colidindo>::iterator it = lista_coli.begin(); it != lista_coli.end(); ++it) {
-            it->chamar_tratamento();
-        }
-        lista_coli.limpar();
-        btn->mover_para(ponto(rand() % janela_w, rand() % janela_h));
+        //btn->mover_para(ponto(rand() % janela_w, rand() % janela_h));
         renderizador::renderizar(lst);
        
         SDL_RenderPresent(renderizador::get_render());
