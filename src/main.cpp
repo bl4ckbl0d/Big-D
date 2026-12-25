@@ -8,12 +8,15 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
+    int janela_w = 1220;
+    int janela_h = 780;
+
     if (!SDL_Init(SDL_INIT_VIDEO| SDL_INIT_AUDIO)) {
         SDL_Log("Falha ao inicializar SDL: %s", SDL_GetError());
         return 1;
     }
 
-    SDL_Window* janela = SDL_CreateWindow("Jogo", 1220, 780, SDL_WINDOW_RESIZABLE);
+    SDL_Window* janela = SDL_CreateWindow("Jogo", janela_w, janela_h, SDL_WINDOW_RESIZABLE);
     
     renderizador::renderizador_init(janela, NULL);
     renderizador::set_render_hitbox(true);
@@ -25,14 +28,14 @@ int main(int argc, char* argv[]) {
     lst.adicionar(cu);
 
 
-    botao * btn= new botao(ponto(50, 50), 0, OBJETO_BTN, criar_vitor,(void*) & lst);
-    btn->set_hitbox(new retangulo(ponto(50, 50), 100, 100));
-   lst.adicionar(btn);
+    botao * btn= new botao(ponto(0, 0), 0, OBJETO_BTN, criar_vitor,(void*) & lst);
+    btn->set_hitbox(new retangulo(ponto(0, 0), janela_w, janela_h));
+    lst.adicionar(btn);
     lista<objetos_colidindo> lista_coli=lista<objetos_colidindo>();
    
     bool rodando = true;
-    int janela_w, janela_h;
     while (rodando) {
+        btn->set_hitbox(new retangulo(ponto(0, 0), janela_w, janela_h));
         SDL_GetWindowSize(janela, &janela_w, &janela_h);
         SDL_Event evento;
         while (SDL_PollEvent(&evento)) {

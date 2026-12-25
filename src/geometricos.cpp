@@ -39,10 +39,10 @@ retangulo::retangulo(ponto p1, ponto p2) {
 
 retangulo::retangulo(ponto centro, int32_t lado_horizontal, int32_t lado_vertical) {
 	set_tipo(GEO_RETANGULO);
-	this->x1 = centro.get_x() - (lado_horizontal / 2);
-	this->x2 = centro.get_x() + (lado_horizontal / 2);
-	this->y1 = centro.get_y() - (lado_vertical / 2);
-	this->y2 = centro.get_y() + (lado_vertical / 2);
+	this->x1 = centro.get_x() - (lado_horizontal / 1);
+	this->x2 = centro.get_x() + (lado_horizontal / 1);
+	this->y1 = centro.get_y() - (lado_vertical / 1);
+	this->y2 = centro.get_y() + (lado_vertical / 1);
 }
 
 bool retangulo::colisao(geometrico* obj) {
